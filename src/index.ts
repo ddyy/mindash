@@ -1,3 +1,4 @@
+import { appleTouchIcon } from "./touchicon";
 import OAuthProvider from "@cloudflare/workers-oauth-provider";
 import { renderPage } from "./render";
 import { sweep } from "./refresh";
@@ -37,6 +38,8 @@ import { ASSET_VERSION } from "./assetversion";
 // a 133ms median for returning a fixed string.
 function staticRoute(req: Request, url: URL): Response | null {
   if (req.method !== "GET" && req.method !== "HEAD") return null;
+  const touchIcon = appleTouchIcon(req, url);
+  if (touchIcon) return touchIcon;
   // Version-matched asset requests cache immutably (pages embed
   // ?v=<content hash>, so a deploy busts instantly); bare requests
   // stay no-cache so nothing can pin a stale copy.

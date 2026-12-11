@@ -590,6 +590,7 @@ export async function renderPage(env: Env, url: URL, slug?: string, authed = tru
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>${pageTitle(pageTheme.title ?? "mindash", page.name, pageIndex === 0)}</title>
 ${page.description ? html`<meta name="description" content="${page.description}">
 <meta property="og:title" content="${pageIndex === 0 ? (pageTheme.title ?? "mindash") : page.name}">
